@@ -45,7 +45,7 @@ function bars(el,list,f){el.innerHTML=list.length?list.map(function(r){return '<
 function load(){ $('sub').textContent='Loading…';
  fetch(EP+'?key='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(j){
   if(j.error){try{localStorage.removeItem('rv-stats-key')}catch(_){}$('app').hidden=true;$('gate').hidden=false;return}
-  ROWS=j.rows||[];$('gate').hidden=true;$('app').hidden=false;render()}).catch(function(){$('sub').textContent='Could not load data. Check your connection and try Refresh.'})}
+  ROWS=(j.rows||[]).map(function(r){r[0]=typeof r[0]==='number'?r[0]:Date.parse(r[0]);return r}).filter(function(r){return !isNaN(r[0])});$('gate').hidden=true;$('app').hidden=false;render()}).catch(function(){$('sub').textContent='Could not load data. Check your connection and try Refresh.'})}
 function render(){
  var since=Date.now()-(+$('range').value)*864e5,R=ROWS.filter(function(r){return +r[0]>=since});
  var S={};R.forEach(function(r){var s=S[r[1]]||(S[r[1]]={t:0,dev:r[10],ref:r[11],day:new Date(+r[0]).toISOString().slice(0,10)});if(r[2]==='view')s.t+=+r[9]||0});
