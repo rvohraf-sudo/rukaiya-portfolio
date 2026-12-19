@@ -25,14 +25,34 @@ h2{margin:0 0 12px;font-size:16px}
 .empty{color:var(--mut);padding:10px 0}
 #gate{max-width:380px;margin:18vh auto;text-align:center}#gate input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);margin:14px 0 10px}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+
+body{background:radial-gradient(1200px 500px at 10% -10%,#e8f1ff 0,transparent 60%),radial-gradient(900px 400px at 100% 0,#fff1e6 0,transparent 55%),#f5f5f7}
+header h1{font-size:34px;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.live i{width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 4px rgba(52,199,89,.18)}
+select,button{border-radius:999px;padding:8px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card{border-radius:20px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);border:.5px solid rgba(0,0,0,.04)}
+.kpi{display:flex;gap:14px;align-items:center}.kpi .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.kpi small{font-size:11.5px}.kpi b{font-size:28px;line-height:1.1}
+.ic.b{background:rgba(0,113,227,.1)}.ic.g{background:rgba(52,199,89,.12)}.ic.o{background:rgba(255,149,0,.12)}.ic.p{background:rgba(175,82,222,.12)}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center}h2 span{font-size:12.5px;font-weight:500;color:var(--mut)}
+.bar{grid-template-columns:22px 160px 1fr 64px}.bar b.n{font-size:12px;color:var(--mut);font-weight:600;text-align:right}
+.bar i{height:8px;background:linear-gradient(90deg,#0071e3,#5ac8fa)}.bar:hover i{filter:brightness(1.1)}
+#tc .bar i{background:linear-gradient(90deg,#ff9500,#ffcc00)}#rf .bar i{background:linear-gradient(90deg,#34c759,#a6e36b)}
+.days{height:140px;gap:4px;padding-top:8px}.days div{background:linear-gradient(180deg,#5ac8fa,#0071e3);opacity:.55;border-radius:6px 6px 2px 2px}.days div:hover{opacity:1;background:linear-gradient(180deg,#5ac8fa,#0071e3)}
+.dax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:6px}
+.hm{border-radius:16px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}.hm iframe{opacity:.8;filter:saturate(.7)}
+.hm::after{content:"";position:absolute;inset:0;background:rgba(245,245,247,.25);pointer-events:none}
+.hm canvas{z-index:1}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-left:auto}.legend i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#22c55e,#facc15,#f97316,#ef4444)}
+.chip{font-size:12px;font-weight:600;background:#f2f2f7;border-radius:999px;padding:4px 10px;color:var(--ink2)}
 </style></head><body>
 <div id="gate" class="card" hidden><h1 style="font-size:22px">Portfolio stats</h1><p style="color:#6e6e73;margin:6px 0 0">Enter your dashboard password.</p><input id="pw" type="password" autocomplete="current-password"><button class="pri" id="go" style="width:100%">Open dashboard</button></div>
 <main id="app" hidden>
-<header><div><h1>Portfolio stats</h1><p id="sub">Loading…</p></div><div><select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="9999">All time</option></select> <button id="ref">Refresh</button></div></header>
-<section class="kpis"><div class="card kpi"><small>Visits</small><b id="k1">–</b></div><div class="card kpi"><small>Avg. visit length</small><b id="k2">–</b></div><div class="card kpi"><small>Clicks</small><b id="k3">–</b></div><div class="card kpi"><small>On phones</small><b id="k4">–</b></div></section>
-<section class="card" style="margin-bottom:12px"><h2>Where people click</h2><div class="hmbar"><select id="hv"></select><small>Desktop visitors only · darker red = more clicks</small></div><div class="hm" id="hm"><iframe src="./?notrack=1" title="Portfolio preview" tabindex="-1"></iframe><canvas id="cv"></canvas></div></section>
-<section class="grid"><div class="card"><h2>Average time on each page</h2><div id="tv"></div></div><div class="card"><h2>Most clicked</h2><div id="tc"></div></div></section>
-<section class="grid"><div class="card"><h2>Visits per day</h2><div class="days" id="vd"></div></div><div class="card"><h2>Where visitors came from</h2><div id="rf"></div></div></section>
+<header><div><h1>Portfolio stats</h1><p class="live"><i></i><span id="sub">Loading…</span></p></div><div><select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="9999">All time</option></select> <button id="ref">Refresh</button></div></header>
+<section class="kpis"><div class="card kpi"><span class="ic b">👀</span><div><small>Visits</small><b id="k1">–</b></div></div><div class="card kpi"><span class="ic g">⏱️</span><div><small>Avg. visit length</small><b id="k2">–</b></div></div><div class="card kpi"><span class="ic o">👆</span><div><small>Clicks</small><b id="k3">–</b></div></div><div class="card kpi"><span class="ic p">📱</span><div><small>On phones</small><b id="k4">–</b></div></div></section>
+<section class="card" style="margin-bottom:12px"><h2>Where people click <span id="hc"></span></h2><div class="hmbar"><select id="hv"></select><small>Desktop visitors only</small><span class="legend">Fewer<i></i>More</span></div><div class="hm" id="hm"><iframe src="./?notrack=1" title="Portfolio preview" tabindex="-1"></iframe><canvas id="cv"></canvas></div></section>
+<section class="grid"><div class="card"><h2>Average time on each page <span>per visit</span></h2><div id="tv"></div></div><div class="card"><h2>Most clicked <span>total</span></h2><div id="tc"></div></div></section>
+<section class="grid"><div class="card"><h2>Visits per day</h2><div class="days" id="vd"></div><div class="dax"><span id="d0"></span><span id="d1"></span></div></div><div class="card"><h2>Where visitors came from <span>visits</span></h2><div id="rf"></div></div></section>
 </main>
 <script>
 var EP='https://script.google.com/macros/s/AKfycbyEoxL9MlfjfXDdthPS1hEgopx4rXq77G-5r9PoVTmyPNuunUjeuEL_MK4du2hoHwos2w/exec';
@@ -41,7 +61,7 @@ var key='';try{key=localStorage.getItem('rv-stats-key')||''}catch(_){}
 var ROWS=[],$=function(i){return document.getElementById(i)};
 function fmt(s){s=Math.round(s);return s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function bars(el,list,f){el.innerHTML=list.length?list.map(function(r){return '<div class="bar"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><span><i style="width:'+(r[1]/list[0][1]*100)+'%"></i></span><em>'+f(r)+'</em></div>'}).join(''):'<p class="empty">No data yet.</p>'}
+function bars(el,list,f){el.innerHTML=list.length?list.map(function(r){return '<div class="bar"><b class="n">'+(list.indexOf(r)+1)+'</b><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><span><i style="width:'+(r[1]/list[0][1]*100)+'%"></i></span><em>'+f(r)+'</em></div>'}).join(''):'<p class="empty">No data yet.</p>'}
 function load(){ $('sub').textContent='Loading…';
  fetch(EP+'?key='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(j){
   if(j.error){try{localStorage.removeItem('rv-stats-key')}catch(_){}$('app').hidden=true;$('gate').hidden=false;return}
@@ -61,14 +81,21 @@ function render(){
  bars($('rf'),Object.keys(F).map(function(k){return[k,F[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8),function(r){return r[1]});
  var days=Math.min(+$('range').value,30),D={};sessions.forEach(function(k){D[S[k].day]=(D[S[k].day]||0)+1});var mx=1,cols=[];
  for(var i=days-1;i>=0;i--){var d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);cols.push([d,D[d]||0]);mx=Math.max(mx,D[d]||0)}
+ if(cols.length){$('d0').textContent=new Date(cols[0][0]).toLocaleDateString([],{month:'short',day:'numeric'});$('d1').textContent='Today'}
  $('vd').innerHTML=cols.map(function(c){return '<div style="height:'+(c[1]/mx*100)+'%" data-t="'+c[0].slice(5)+': '+c[1]+'"></div>'}).join('');
  var views=['All pages'].concat(Object.keys(V)),hv=$('hv'),cur=hv.value||'All pages';hv.innerHTML=views.map(function(v){return '<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}).join('');
  heat(clicks.filter(function(r){return r[10]==='desktop'&&(hv.value==='All pages'||r[3]===hv.value)}));
 }
 function heat(pts){var box=$('hm'),cv=$('cv'),w=box.clientWidth,h=box.clientHeight,ifr=box.querySelector('iframe');ifr.style.transform='scale('+(w/1280)+')';
- cv.width=w;cv.height=h;var g=cv.getContext('2d');g.clearRect(0,0,w,h);var r=Math.max(14,w/45);
- pts.forEach(function(p){var x=+p[5]*w,y=+p[6]*h,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,40,40,.45)');gr.addColorStop(1,'rgba(255,40,40,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)});
- if(!pts.length){g.fillStyle='rgba(29,29,31,.55)';g.font='600 15px -apple-system,sans-serif';g.textAlign='center';g.fillText('No clicks recorded yet',w/2,h/2)}}
+ cv.width=w;cv.height=h;var g=cv.getContext('2d');g.clearRect(0,0,w,h);$('hc').innerHTML=pts.length?'<span class="chip">'+pts.length+' clicks</span>':'';
+ if(!pts.length){g.fillStyle='rgba(29,29,31,.6)';g.font='600 15px -apple-system,sans-serif';g.textAlign='center';g.fillText('No desktop clicks yet',w/2,h/2);return}
+ var r=Math.max(18,w/38),o=document.createElement('canvas');o.width=w;o.height=h;var a=o.getContext('2d');
+ pts.forEach(function(p){var x=+p[5]*w,y=+p[6]*h,gr=a.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');a.fillStyle=gr;a.fillRect(x-r,y-r,2*r,2*r)});
+ var pal=document.createElement('canvas');pal.width=256;pal.height=1;var pg=pal.getContext('2d'),lg=pg.createLinearGradient(0,0,256,0);
+ [[0,'#3b82f6'],[.3,'#22c55e'],[.55,'#facc15'],[.75,'#f97316'],[1,'#ef4444']].forEach(function(c){lg.addColorStop(c[0],c[1])});pg.fillStyle=lg;pg.fillRect(0,0,256,1);var P=pg.getImageData(0,0,256,1).data;
+ var im=a.getImageData(0,0,w,h),d=im.data,mx=0;for(var k=3;k<d.length;k+=4)if(d[k]>mx)mx=d[k];
+ for(var k=0;k<d.length;k+=4){var v=d[k+3];if(!v)continue;var t=Math.min(255,Math.round(v/mx*255));d[k]=P[t*4];d[k+1]=P[t*4+1];d[k+2]=P[t*4+2];d[k+3]=Math.min(220,40+t*.8)}
+ g.putImageData(im,0,0)}
 $('range').onchange=render;$('hv').onchange=render;$('ref').onclick=load;addEventListener('resize',function(){if(ROWS.length)render()});
 $('go').onclick=function(){key=$('pw').value.trim();try{localStorage.setItem('rv-stats-key',key)}catch(_){}load()};
 $('pw').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
