@@ -713,5 +713,32 @@ fetch('map4.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;cons
 const ro=new ResizeObserver(()=>apply());ro.observe(mapEl);apply();
 }
 </script>
+<script>
+/* Portfolio tracker: anonymous clicks + time per view, sent to your Google Sheet */
+(function(){
+ var EP='https://script.google.com/macros/s/AKfycbyEoxL9MlfjfXDdthPS1hEgopx4rXq77G-5r9PoVTmyPNuunUjeuEL_MK4du2hoHwos2w/exec';
+ try{if(/[?&]notrack=1/.test(location.search))localStorage.setItem('rv-notrack','1')}catch(_){}
+ var off=false;try{off=localStorage.getItem('rv-notrack')==='1'}catch(_){}
+ if(off||!/rukaiyavohra\.com$/.test(location.hostname)||EP.indexOf('http')!==0||/bot|crawl|spider|preview/i.test(navigator.userAgent))return;
+ var sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4),q=[],dev=innerWidth<=760?'phone':'desktop',ref=(document.referrer||'').replace(/^https?:\/\//,'').split('/')[0];
+ var cur='Home',since=Date.now();
+ function push(k,v,l,x,y,d){q.push({t:Date.now(),k:k,v:v,l:l||'',x:x,y:y,d:d});if(q.length>=25)flush()}
+ function body(){return JSON.stringify({sid:sid,dev:dev,ref:ref,w:innerWidth,h:innerHeight,ev:q.splice(0,200)})}
+ function flush(beacon){if(!q.length)return;var b=body();try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(EP,new Blob([b],{type:'text/plain'}));return}fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:b,keepalive:true})}catch(_){}}
+ function name(v,id){try{if(v==='city')return CITY[id].name;if(v==='item'){var p=P.find(function(x){return x.id===id});return p?(p.org.split(' ·')[0]+' — '+p.title):String(id)}}catch(_){}return v==='home'?'Home':String(v)}
+ function leave(){var d=Math.round((Date.now()-since)/1000);if(d>0)push('view',cur,'',null,null,Math.min(d,1800))}
+ function enter(n){if(n===cur)return;leave();cur=n;since=Date.now()}
+ push('visit','Home',location.pathname);
+ try{var og=go;go=function(v,id){var r=og.apply(this,arguments);enter(name(v,id));return r}}catch(_){}
+ document.addEventListener('click',function(e){var el=e.target.closest('button,a,[data-city],[data-item],[data-epin],summary,.epin')||e.target;
+  var l=(el.getAttribute&&(el.getAttribute('aria-label')||''))||(el.innerText||el.textContent||'').trim().replace(/\s+/g,' ');
+  if(!l)l=el.tagName?el.tagName.toLowerCase():'?';
+  if(el.closest&&el.closest('#map')&&!el.closest('button,a'))l='Map';
+  if(/manifesto/i.test(l))enter('My Manifesto');
+  push('click',cur,l.slice(0,70),+(e.clientX/innerWidth).toFixed(4),+(e.clientY/innerHeight).toFixed(4))},true);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){leave();since=Date.now();flush(true)}else since=Date.now()});
+ setInterval(function(){flush()},15000);
+})();
+</script>
 </body>
 </html>
